@@ -1,10 +1,11 @@
+import { guard } from "@/components/guard";
 import Link from "next/link";
 import DateForm from "@/components/DateForm";
 import { api, paragraphKey, provisionHref, type Hit } from "@/lib/api";
 
 type Resp = { query: string; terms: string; on: string; hits: Hit[]; has_more: boolean };
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const { q, on, page } = await searchParams;
   if (!q || q.length < 2) return <p className="text-zinc-500">Sisesta vähemalt kaks tähte.</p>;
   const pg = Math.max(0, Number(page ?? 0) || 0);
@@ -36,4 +37,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </nav>
     </>
   );
+}
+
+export default async function Page(props: Parameters<typeof SearchPage>[0]) {
+  return guard(() => SearchPage(props));
 }

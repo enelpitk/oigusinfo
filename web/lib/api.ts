@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
@@ -10,13 +11,24 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
   const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]);
-  const res = await fetch(`${API_URL}${path}${qs.size ? `?${qs}` : ""}`, { cache: "no-store" });
+  const url = `${API_URL}${path}${qs.size ? `?${qs}` : ""}`;
+  await connection(); // alati päringu ajal renderdada, mitte ehitamisel (API pole seal kättesaadav)
+  let res: Response;
+  try {
+    res = await fetch(url, { cache: "no-store" });
+  } catch (e) {
+    if ((e as { digest?: string })?.digest === "DYNAMIC_SERVER_USAGE") throw e; // Next.js sisemine signaal, mitte viga
+    // Võrguviga (API_URL vale, api teenus maas, port ei klapi). Põhjus serveri logisse, mitte kasutajale.
+    console.error(`[api] päring ebaõnnestus: ${API_URL}${path}`, e);
+    throw new ApiError(0, "API ei vasta");
+  }
   if (res.status === 404) notFound();
   if (!res.ok) {
     let detail = res.statusText;
     try {
       detail = (await res.json()).detail ?? detail;
     } catch {}
+    console.error(`[api] ${res.status} ${API_URL}${path}: ${detail}`);
     throw new ApiError(res.status, detail);
   }
   return res.json() as Promise<T>;

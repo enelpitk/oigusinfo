@@ -1,8 +1,9 @@
+import { guard } from "@/components/guard";
 import Link from "next/link";
 import DateForm from "@/components/DateForm";
 import { api, fmtDate, provisionHref, type ActDetail, type TocItem, type Version } from "@/lib/api";
 
-export default async function ActPage({ params, searchParams }: {
+async function ActPage({ params, searchParams }: {
   params: Promise<{ slug: string }>; searchParams: Promise<{ on?: string }>;
 }) {
   const { slug } = await params;
@@ -51,4 +52,8 @@ export default async function ActPage({ params, searchParams }: {
       </nav>
     </>
   );
+}
+
+export default async function Page(props: Parameters<typeof ActPage>[0]) {
+  return guard(() => ActPage(props));
 }

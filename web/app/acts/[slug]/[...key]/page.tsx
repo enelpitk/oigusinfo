@@ -1,9 +1,10 @@
+import { guard } from "@/components/guard";
 import Link from "next/link";
 import DateForm from "@/components/DateForm";
 import LinkedText from "@/components/LinkedText";
 import { api, fmtDate, provisionHref, type Node, type ProvisionResponse, type Version } from "@/lib/api";
 
-export default async function ProvisionPage({ params, searchParams }: {
+async function ProvisionPage({ params, searchParams }: {
   params: Promise<{ slug: string; key: string[] }>; searchParams: Promise<{ on?: string }>;
 }) {
   const { slug, key } = await params;
@@ -82,4 +83,8 @@ export default async function ProvisionPage({ params, searchParams }: {
       )}
     </>
   );
+}
+
+export default async function Page(props: Parameters<typeof ProvisionPage>[0]) {
+  return guard(() => ProvisionPage(props));
 }

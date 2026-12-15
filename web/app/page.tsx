@@ -1,7 +1,8 @@
+import { guard } from "@/components/guard";
 import Link from "next/link";
 import { api, type Act } from "@/lib/api";
 
-export default async function Home() {
+async function Home() {
   const acts = await api<Act[]>("/acts", { limit: "200" });
   return (
     <>
@@ -18,4 +19,8 @@ export default async function Home() {
       </ul>
     </>
   );
+}
+
+export default async function Page() {
+  return guard(() => Home());
 }
