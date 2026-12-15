@@ -13,7 +13,7 @@ from .lemmas import Lemmatizer
 from .parser import ParsedAct, parse_act
 from .refs import extract_refs
 
-SQL_DIR = Path(__file__).resolve().parent.parent / "sql"
+SQL_DIR = Path(__file__).resolve().parent / "sql"  # pakendatud koos paketiga (package-data)
 
 
 class VersionOverlap(Exception):

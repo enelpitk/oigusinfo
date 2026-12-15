@@ -11,5 +11,8 @@ dev = ["pytest", "pgserver"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.setuptools]
-packages = ["lawdb"]
+[tool.setuptools.packages.find]
+include = ["lawdb*"]
+
+[tool.setuptools.package-data]
+lawdb = ["sql/*.sql"]

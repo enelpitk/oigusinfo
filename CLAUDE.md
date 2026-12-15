@@ -33,7 +33,7 @@ Seaduste lugemine, otsing ja ristviited; hiljem kohtulahendid.
 
 ## Etapid
 1. (tehtud) Uuring ja plaan: `docs/riigi-teataja-xml.md`.
-2. (tehtud) Importer + lemmatiseerimine + testid, vt allpool. Skeem: `sql/schema.sql` (+ valikuline `sql/extras.sql`).
+2. (tehtud) Importer + lemmatiseerimine + testid, vt allpool. Skeem: `lawdb/sql/schema.sql` (+ valikuline `lawdb/sql/extras.sql`).
 3. (tehtud) FastAPI: `lawdb/api.py` (lugemine, otsing, ristviited).
 4. (frontend tehtud, deploy ettevalmistatud, EI ole tehtud) `web/` Next.js 16 + Tailwind; `Dockerfile`, `railway.json`, `docs/deploy.md`.
 5. Kohtulahendid (käsitsi lisamine).
