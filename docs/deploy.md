@@ -1,6 +1,10 @@
 # Deploy Railwayle (ettevalmistus, EI ole tehtud)
 
-Struktuur: üks Railway projekt, kolm teenust: **Postgres**, **api** (repo juur, `Dockerfile`), **web** (kataloog `web/`).
+Struktuur: üks Railway projekt, kolm teenust: **Postgres**, **api** (Root Directory `/`, `Dockerfile`), **web** (Root Directory `web`).
+Importer ei ole eraldi teenus: seda käivitatakse käsitsi (samm 4) või hiljem cron-teenusena samast api image'ist.
+
+**Config-as-code:** repo juure `railway.json` (Dockerfile + `/health`) on mõeldud ainult api teenusele. Pane web teenuse
+Settings -> Config-as-code path = `/web/railway.json`, et juure fail talle ei kehtiks.
 
 ## 1. GitHub
 ```powershell
