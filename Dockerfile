@@ -13,4 +13,5 @@ COPY lawdb ./lawdb
 # Soojenda lemmatiseerija ehitamisel, et vead ilmneksid siin, mitte käivitamisel
 RUN python -c "from lawdb.lemmas import Lemmatizer; print(Lemmatizer().lemmatize('lepingu tühistamine'))"
 
-CMD ["sh", "-c", "uvicorn lawdb.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Kuulab $PORT (vaikimisi 8000) hostil "::" dual-stack pesaga: IPv6 (Railway privaatvõrk) ja IPv4 (tervisekontroll)
+CMD ["python", "-m", "lawdb.serve"]
