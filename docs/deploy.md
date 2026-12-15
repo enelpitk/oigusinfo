@@ -35,8 +35,8 @@ python -m lawdb.cli import-acts --preset core             # 36 põhiseadust (keh
    (kattuvate redaktsioonide kontroll toimub ka koodis).
 
 ## 3. Jälgi
-- **web on parooliga kaitstud** (`web/proxy.ts`, HTTP basic auth). Pane web teenusele Variables: `SITE_PASSWORD` (pikk juhuslik parool)
-  ja soovi korral `SITE_USER` (vaikimisi `oigusinfo`). Kui `SITE_PASSWORD` puudub, vastab tootmises iga päring 503-ga (fail closed).
+- **web parool on valikuline** (`web/proxy.ts`, HTTP basic auth). Kui web teenusel on muutuja `SITE_PASSWORD`, nõutakse parooli
+  (kasutaja `SITE_USER`, vaikimisi `oigusinfo`). **Kui `SITE_PASSWORD` puudub, on sait kõigile avatud.** Pane see enne avaliku URL-i jagamist.
 - **api on endiselt avalik.** Kui api'l on avalik domeen, saab seda otse lugeda. Kustuta api'lt avalik domeen (Settings -> Networking)
   ja jäta ainult privaatvõrk (`API_URL=http://${{api.RAILWAY_PRIVATE_DOMAIN}}:8000`); imporditakse Postgresi avaliku URL-i kaudu, mitte api kaudu.
 - Kehtivad redaktsioonid vahetuvad; kord nädalas `import-act --group-id ...` uuesti (olemasolevaid jätab vahele).

@@ -67,7 +67,7 @@ Seaduste lugemine, otsing ja ristviited; hiljem kohtulahendid.
 - Lehed: `/` aktid, `/search`, `/acts/[slug]` sisukord, `/acts/[slug]/[...key]` säte (viited lingina, muutmismärked, "viidatud sätetes").
 - Arendus: devdb + `uvicorn lawdb.api:app --port 8000` + `cd web; npm run dev`.
 - Eesti tekst on `body_text`-ina (ülaindeksid unicode'is); `body_html` (kaldkiri) pole veel kasutusel, sest viidete nihked on body_text'i sees.
-- Autentimist pole: enne avalikku deploy'd lisa kaitse.
+- Parool on valikuline: `web/proxy.ts` nõuab HTTP basic authi ainult siis, kui `SITE_PASSWORD` on seatud (`SITE_USER`, vaikimisi `oigusinfo`); muidu on sait avatud.
 
 ## Mitme akti import
 - `python -m lawdb.cli list-acts --filter tarbija` näitab kehtivaid akte (lühend, groupId, pealkiri); loend vahemälus `data/raw/list_seadused.json` (7 päeva).
