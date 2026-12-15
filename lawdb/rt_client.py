@@ -56,6 +56,42 @@ class RTClient:
             delay *= 2
         raise RuntimeError(f"RT API ei vasta: {path}")
 
+    def _post_json(self, path: str, body: dict) -> dict:
+        wait = self.min_interval - (time.monotonic() - self._last)
+        if wait > 0:
+            time.sleep(wait)
+        delay = 5.0
+        for _ in range(5):
+            self._last = time.monotonic()
+            r = self._http.post(f"{API}/{path}", json=body, headers={"Accept": "application/json"})
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code in (400, 404):
+                r.raise_for_status()
+            time.sleep(delay)
+            delay *= 2
+        raise RuntimeError(f"RT API ei vasta: {path}")
+
+    def list_acts(self, tab: str = "seadused", ttl: float = 7 * 24 * 3600) -> list[dict]:
+        """Kehtivate terviktekstide loend (tab: seadused, vabariigi-valitsuse-maarused, ...).
+        Igal kirjel: groupId, id (kehtiva redaktsiooni globaalID), title, abbreviation. ~35 päringut, vahemälu 7 päeva."""
+        path = self.cache / f"list_{tab}.json"
+        if not path.exists() or time.time() - path.stat().st_mtime > ttl:
+            out, seen, off = [], set(), 0
+            while True:
+                body = {"general": {"searchAfter": off, "sort": "pealkiriSort", "sortAscending": True},
+                        "precise": {"status": "KEHTIVAD_KEHTETUTETA"}}
+                res = self._post_json(f"otsing/tervik-tekst/{tab}", body).get("results") or []
+                for x in res:
+                    if x["groupId"] not in seen:
+                        seen.add(x["groupId"])
+                        out.append({k: x.get(k) for k in ("groupId", "id", "title", "abbreviation", "tekstiliik")})
+                if len(res) < 30:
+                    break
+                off += 30
+            path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+        return json.loads(path.read_text(encoding="utf-8"))
+
     def redactions(self, group_id: int) -> list[RedactionInfo]:
         path = self.cache / f"redactions_{group_id}.json"
         if not path.exists() or time.time() - path.stat().st_mtime > self.redactions_ttl:

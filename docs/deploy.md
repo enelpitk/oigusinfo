@@ -29,6 +29,7 @@ git push -u origin main
 $env:DATABASE_URL = "<DATABASE_PUBLIC_URL>"
 python -m lawdb.cli apply-schema --extras
 python -m lawdb.cli import-act --group-id 153569          # kehtiv; --history toob eelnevad
+python -m lawdb.cli import-acts --preset core             # 36 põhiseadust (kehtivad redaktsioonid)
 ```
    `--extras` vajab laiendeid `btree_gist` ja `pg_trgm`; kui Railway Postgres neid ei luba, jäta `--extras` ära
    (kattuvate redaktsioonide kontroll toimub ka koodis).

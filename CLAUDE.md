@@ -68,3 +68,9 @@ Seaduste lugemine, otsing ja ristviited; hiljem kohtulahendid.
 - Arendus: devdb + `uvicorn lawdb.api:app --port 8000` + `cd web; npm run dev`.
 - Eesti tekst on `body_text`-ina (ülaindeksid unicode'is); `body_html` (kaldkiri) pole veel kasutusel, sest viidete nihked on body_text'i sees.
 - Autentimist pole: enne avalikku deploy'd lisa kaitse.
+
+## Mitme akti import
+- `python -m lawdb.cli list-acts --filter tarbija` näitab kehtivaid akte (lühend, groupId, pealkiri); loend vahemälus `data/raw/list_seadused.json` (7 päeva).
+- `import-acts --preset core` (36 põhiseadust, vt `PRESETS` failis `lawdb/cli.py`), `--abbr KarS TsMS`, `--title tekst`; `--dry-run` näitab ainult valikut.
+  Vaikimisi ainult kehtiv redaktsioon, `--history` toob kõik varasemad. Üks vigane akt ei katkesta ülejäänuid. Lõpus seotakse teistele aktidele viitavad tekstiviited (`resolve_act_hints`).
+- Lühendid RT-s: PKS = Perekonnaseadus, PS = põhiseadus.
